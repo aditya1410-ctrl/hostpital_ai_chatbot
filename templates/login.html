@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login | Smart Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <a class="back-link" href="/">Back to hospital</a>
+        <section class="auth-card">
+            <div class="section-heading">
+                <p class="eyebrow">Patient Access</p>
+                <h1>Login for faster appointments</h1>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <button class="active" type="button" data-auth-tab="login">Login</button>
+                <button type="button" data-auth-tab="register">Register</button>
+            </div>
+
+            <form class="auth-form" id="login-form">
+                <label>
+                    Phone
+                    <input name="phone" autocomplete="tel" required>
+                </label>
+                <label>
+                    Password
+                    <input type="password" name="password" autocomplete="current-password" required>
+                </label>
+                <button class="primary-action full-width" type="submit">Login</button>
+            </form>
+
+            <form class="auth-form hidden" id="register-form">
+                <label>
+                    Full Name
+                    <input name="name" autocomplete="name" required>
+                </label>
+                <label>
+                    Phone
+                    <input name="phone" autocomplete="tel" required>
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" autocomplete="email">
+                </label>
+                <label>
+                    Password
+                    <input type="password" name="password" autocomplete="new-password" required>
+                </label>
+                <button class="primary-action full-width" type="submit">Create Account</button>
+            </form>
+
+            <p class="status-text" id="auth-status"></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

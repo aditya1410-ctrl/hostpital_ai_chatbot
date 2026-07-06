@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <span class="brand-mark">+</span>
+            <span class="brand-name">Smart Hospital</span>
+        </div>
+        <nav>
+            <a href="#doctors">Doctors</a>
+            <a href="#appointment">Appointments</a>
+            <a href="#knowledge">Knowledge Base</a>
+            <a id="login-link" href="/login">Login</a>
+            <button class="nav-button hidden" id="logout-button" type="button">Logout</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">24/7 Emergency Care</p>
+                <h1>Hospital support, appointments, and answers in one place.</h1>
+                <p class="hero-copy">
+                    Connect with departments, check OPD timings, request appointments, and ask the AI assistant hospital-related questions.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-action" href="#appointment">Book Appointment</a>
+                    <button class="secondary-action" type="button" onclick="openChatWithMessage('Hello')">Chat Now</button>
+                </div>
+            </div>
+            <div class="emergency-panel">
+                <span>Emergency Helpline</span>
+                <strong>+91-9876543210</strong>
+                <small>Ambulance: +91-9876543211</small>
+            </div>
+        </section>
+
+        <section class="stats-band">
+            <div>
+                <strong>24/7</strong>
+                <span>Emergency</span>
+            </div>
+            <div>
+                <strong>9 AM - 6 PM</strong>
+                <span>OPD Timings</span>
+            </div>
+            <div>
+                <strong>4 PM - 7 PM</strong>
+                <span>Visitor Hours</span>
+            </div>
+        </section>
+
+        <section class="section-grid" id="doctors">
+            <div class="section-heading">
+                <p class="eyebrow">Departments</p>
+                <h2>Doctor Availability</h2>
+            </div>
+            <div class="doctor-grid" id="doctor-list"></div>
+        </section>
+
+        <section class="forms-layout">
+            <form class="form-panel" id="appointment-form">
+                <div class="section-heading">
+                    <p class="eyebrow">Appointment</p>
+                    <h2>Request a Visit</h2>
+                </div>
+                <div class="account-banner hidden" id="account-banner"></div>
+                <div class="form-grid" id="appointment">
+                    <label class="patient-basic-field">
+                        Patient Name
+                        <input name="patient_name" required>
+                    </label>
+                    <label class="patient-basic-field">
+                        Phone
+                        <input name="phone" required>
+                    </label>
+                    <label>
+                        Department
+                        <select name="department" required>
+                            <option value="">Select department</option>
+                            <option>Cardiology</option>
+                            <option>Orthopedics</option>
+                            <option>Pediatrics</option>
+                            <option>Neurology</option>
+                            <option>Dermatology</option>
+                        </select>
+                    </label>
+                    <label>
+                        Doctor
+                        <input name="doctor_name" placeholder="Preferred doctor" required>
+                    </label>
+                    <label>
+                        Date
+                        <input type="date" name="appointment_date" required>
+                    </label>
+                    <label>
+                        Time
+                        <input type="time" name="appointment_time" required>
+                    </label>
+                </div>
+                <button class="primary-action full-width" type="submit">Submit Request</button>
+                <p class="status-text" id="appointment-status"></p>
+            </form>
+
+            <form class="form-panel" id="patient-form">
+                <div class="section-heading">
+                    <p class="eyebrow">Patient</p>
+                    <h2>Quick Registration</h2>
+                </div>
+                <label>
+                    Full Name
+                    <input name="name" required>
+                </label>
+                <label>
+                    Phone
+                    <input name="phone" required>
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email">
+                </label>
+                <label>
+                    Notes
+                    <textarea name="notes" rows="4"></textarea>
+                </label>
+                <button class="secondary-action full-width" type="submit">Register Patient</button>
+                <p class="status-text" id="patient-status"></p>
+            </form>
+        </section>
+
+        <section class="knowledge-band" id="knowledge">
+            <div class="section-heading">
+                <p class="eyebrow">PDF Knowledge Base</p>
+                <h2>Upload Hospital Guidelines</h2>
+            </div>
+            <form class="upload-form" id="pdf-form">
+                <input type="file" name="pdf" accept="application/pdf" required>
+                <button class="primary-action" type="submit">Upload PDF</button>
+            </form>
+            <p class="status-text" id="pdf-status"></p>
+        </section>
+    </main>
+
+    <button class="chat-icon" type="button" onclick="toggleChat()" aria-label="Open chat">AI</button>
+
+    <aside class="chat-container" id="chat-container" aria-label="Hospital AI Assistant">
+        <div class="chat-header">
+            <div>
+                <strong>Hospital AI Assistant</strong>
+                <span>Online</span>
+            </div>
+            <button type="button" onclick="toggleChat()" aria-label="Close chat">x</button>
+        </div>
+
+        <div class="quick-prompts">
+            <button type="button" onclick="sendPreset('Book appointment')">Appointment</button>
+            <button type="button" onclick="sendPreset('Emergency contact')">Emergency</button>
+            <button type="button" onclick="sendPreset('Doctor departments')">Doctors</button>
+        </div>
+
+        <div class="chat-body" id="chat-body"></div>
+
+        <form class="chat-footer" id="chat-form">
+            <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </aside>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
